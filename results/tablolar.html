@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>0/1 Sırt Çantası - Deney Tabloları ve Grafikler</title>
+<style>
+  body { font-family: Calibri, Arial, sans-serif; max-width: 1050px; margin: 24px auto; color: #222; }
+  h1 { font-size: 20pt; border-bottom: 2px solid #2b579a; padding-bottom: 6px; }
+  h2 { font-size: 13pt; color: #2b579a; margin-top: 24px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 18px 0; font-size: 10pt; }
+  th, td { border: 1px solid #999; padding: 6px 8px; text-align: right; }
+  th { background-color: #d9e2f3; color: #111; text-align: center; }
+  td:first-child { text-align: left; font-weight: 500; }
+  tr:nth-child(even) { background-color: #f7f9fc; }
+  img { max-width: 100%; border: 1px solid #ddd; margin: 8px 0; }
+</style>
+</head>
+<body>
+<h1>0/1 Sırt Çantası — Deney Tabloları ve Grafikler</h1>
+
+<h2>Tablo 3.1. Kaba Kuvvet ve Budamalı Geri İzleme Deney Sonuçları (5 Tekrar, Teorik: 2^n)</h2>
+<table>
+<thead><tr><th>Yaklaşım</th><th>n</th><th>W</th><th>İlişkisiz Süre (s)</th><th>İlişkisiz Süre / 2^n</th><th>Güçlü İl. Süre (s)</th><th>Güçlü İl. Süre / 2^n</th></tr></thead>
+<tbody>
+<tr><td>Kaba Kuvvet</td><td>10</td><td>100</td><td>0.000129</td><td>1.264e-07</td><td>0.000221</td><td>2.160e-07</td></tr>
+<tr><td>Kaba Kuvvet</td><td>15</td><td>150</td><td>0.004310</td><td>1.315e-07</td><td>0.004334</td><td>1.323e-07</td></tr>
+<tr><td>Kaba Kuvvet</td><td>20</td><td>200</td><td>0.136695</td><td>1.304e-07</td><td>0.131634</td><td>1.255e-07</td></tr>
+<tr><td>Kaba Kuvvet</td><td>22</td><td>220</td><td>0.520813</td><td>1.242e-07</td><td>0.541784</td><td>1.292e-07</td></tr>
+<tr><td>Kaba Kuvvet</td><td>25</td><td>250</td><td>4.284363</td><td>1.277e-07</td><td>4.257864</td><td>1.269e-07</td></tr>
+<tr><td>Geri İzleme</td><td>10</td><td>100</td><td>0.000012</td><td>1.125e-08</td><td>0.000017</td><td>1.699e-08</td></tr>
+<tr><td>Geri İzleme</td><td>20</td><td>200</td><td>0.000082</td><td>7.847e-11</td><td>0.000090</td><td>8.593e-11</td></tr>
+<tr><td>Geri İzleme</td><td>30</td><td>300</td><td>0.000038</td><td>3.504e-14</td><td>0.000324</td><td>3.022e-13</td></tr>
+<tr><td>Geri İzleme</td><td>40</td><td>400</td><td>0.000059</td><td>5.357e-17</td><td>0.000560</td><td>5.095e-16</td></tr>
+<tr><td>Geri İzleme</td><td>50</td><td>500</td><td>0.000066</td><td>5.883e-20</td><td>0.009244</td><td>8.210e-18</td></tr>
+</tbody>
+</table>
+
+<h2>Tablo 3.2. Büyük Boyutlarda (n = 100–1000) DP ve Açgözlü Deney Sonuçları (5 Tekrar)</h2>
+<table>
+<thead><tr><th>Yaklaşım (Teorik)</th><th>n</th><th>W</th><th>İlişkisiz Süre (s)</th><th>İlişkisiz Oran</th><th>Güçlü İl. Süre (s)</th><th>Güçlü İl. Oran</th><th>Sapma % (İl. / G.İl.)</th></tr></thead>
+<tbody>
+<tr><td>DP Tabulation (nW)</td><td>100</td><td>1000</td><td>0.005358</td><td>5.358e-08</td><td>0.005872</td><td>5.872e-08</td><td>-</td></tr>
+<tr><td>DP Tabulation (nW)</td><td>250</td><td>2500</td><td>0.037469</td><td>5.995e-08</td><td>0.035737</td><td>5.718e-08</td><td>-</td></tr>
+<tr><td>DP Tabulation (nW)</td><td>500</td><td>5000</td><td>0.158213</td><td>6.329e-08</td><td>0.153063</td><td>6.123e-08</td><td>-</td></tr>
+<tr><td>DP Tabulation (nW)</td><td>1000</td><td>10000</td><td>0.635232</td><td>6.352e-08</td><td>0.635842</td><td>6.358e-08</td><td>-</td></tr>
+<tr><td>DP Memoization (nW)</td><td>100</td><td>1000</td><td>0.020764</td><td>2.076e-07</td><td>0.021164</td><td>2.116e-07</td><td>-</td></tr>
+<tr><td>DP Memoization (nW)</td><td>250</td><td>2500</td><td>0.149807</td><td>2.397e-07</td><td>0.266212</td><td>4.259e-07</td><td>-</td></tr>
+<tr><td>DP Memoization (nW)</td><td>500</td><td>5000</td><td>0.638083</td><td>2.552e-07</td><td>0.637619</td><td>2.550e-07</td><td>-</td></tr>
+<tr><td>DP Memoization (nW)</td><td>1000</td><td>10000</td><td>2.743169</td><td>2.743e-07</td><td>2.760736</td><td>2.761e-07</td><td>-</td></tr>
+<tr><td>Açgözlü (n log2 n)</td><td>100</td><td>1000</td><td>0.000023</td><td>3.432e-08</td><td>0.000024</td><td>3.670e-08</td><td>%0.15 / %1.44</td></tr>
+<tr><td>Açgözlü (n log2 n)</td><td>250</td><td>2500</td><td>0.000065</td><td>3.242e-08</td><td>0.000068</td><td>3.411e-08</td><td>%0.10 / %0.85</td></tr>
+<tr><td>Açgözlü (n log2 n)</td><td>500</td><td>5000</td><td>0.000122</td><td>2.716e-08</td><td>0.000224</td><td>4.995e-08</td><td>%0.02 / %0.37</td></tr>
+<tr><td>Açgözlü (n log2 n)</td><td>1000</td><td>10000</td><td>0.000281</td><td>2.815e-08</td><td>0.000250</td><td>2.508e-08</td><td>%0.01 / %0.13</td></tr>
+</tbody>
+</table>
+
+<h2>Tablo 3.3. Uçak Kabin Bagajı Uygulaması (32 Eşya, 8,0 kg) DP ve Açgözlü Karşılaştırması</h2>
+<table>
+<thead><tr><th>Ölçüt</th><th>En İyi Çözüm (DP)</th><th>Açgözlü (Greedy)</th><th>Fark</th></tr></thead>
+<tbody>
+<tr><td>Toplam fayda puanı</td><td>3820</td><td>3735</td><td>+85 (%2,23 sapma)</td></tr>
+<tr><td>Kullanılan ağırlık</td><td>8,0 / 8,0 kg</td><td>7,8 / 8,0 kg</td><td>0,2 kg daha verimli</td></tr>
+<tr><td>Seçilen eşya sayısı</td><td>16</td><td>16</td><td>15 eşya ortak</td></tr>
+<tr><td>Farklılaşan eşya</td><td>Gömlek (0,5 kg, 215 puan, oran: 43,0)</td><td>Parfüm / Deodorant (0,3 kg, 130 puan, oran: 43,3)</td><td>DP tam kapasite doldurdu</td></tr>
+</tbody>
+</table>
+
+<h2>Şekil 1. İlişkisiz Girdilerde Süre–n Grafiği</h2>
+<img src="grafik_iliskisiz.png" alt="İlişkisiz Süre-n Grafiği">
+
+<h2>Şekil 2. Güçlü İlişkili (v = w + 10) Girdilerde Süre–n Grafiği</h2>
+<img src="grafik_guclu_iliskili.png" alt="Güçlü İlişkili Süre-n Grafiği">
+</body>
+</html>
